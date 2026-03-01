@@ -2,6 +2,7 @@ from sqlalchemy import Column, BigInteger, String, DateTime, DECIMAL, Integer, E
 from sqlalchemy.ext.declarative import declarative_base
 from sqlalchemy.orm import relationship
 from datetime import datetime
+from pydantic import BaseModel, Field
 
 Base = declarative_base()
 
@@ -63,3 +64,11 @@ class InventoryEvent(Base):
     created_at = Column(DateTime, nullable=False, default=datetime.utcnow)
 
     product = relationship("Product", back_populates="inventory_events")
+
+class OrderRequestItem(BaseModel):
+    product_id: int = Field(description="Id of product")
+    qty: int = Field(..., ge=1, description="Quantity to purchase (>= 1)")
+
+class OrderRequest(BaseModel):
+    order_items: list[OrderRequestItem] = Field(...,description="Items and quantity to order")
+

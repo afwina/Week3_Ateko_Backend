@@ -1,0 +1,17 @@
+1. What happens if 50 users hit your API simultaneously?
+If 50 users were to hit the API simultaneously, pool_size + 1 overflow requests would be able to be handled 
+concurrently. The remaining requests would be blocked and have to wait for a connection to free up when the current 
+queries complete. If any blocked request goes over the timeout period (30 seconds by default), the request returns 
+an error.
+
+2. What happens if pool_size = 3?
+If pool_size were 3, 4 requests (3 + 1 overflow) could be handled concurrently. The others would be blocked and be 
+handled as the 4 available connections become available, unless the request times out.
+
+3. What could happen if no pooling is configured?
+If no pooling is configured, usually the default of 5 pooled connections is used. If pooling is disabled, every 
+new request would create a new database connection, resulting in 50 concurrent connections being created. Large 
+amounts of connections takes up resources and could cause slowdown or even a crash.
+
+
+

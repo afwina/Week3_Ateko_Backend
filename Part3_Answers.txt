@@ -1,0 +1,5 @@
+The raw SQL was an earlier implementation. The implementation is clear and straightforward, without needing to create separate query objects or using c.column to access columns. 
+The resulting query is easier to read and analyze. It also allows for more control. We are able to write the exact query we want and use tools like EXPLAIN to analyze it. In production, 
+I would choose raw SQL. Raw SQL provides less performance overhead than ORM, giving us more control to avoid inefficient queries, where ORM may create unoptimized or hidden queries. 
+Raw SQL allows for finer control, allowing for more advanced optimization targeting memory, performance or index usage. It allows us to write the complex analytics query exactly as 
+we want and performs predictably.
