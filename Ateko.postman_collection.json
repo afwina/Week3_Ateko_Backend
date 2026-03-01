@@ -1,0 +1,170 @@
+{
+  "info": {
+    "_postman_id": "18458163-f7bb-4d19-be49-99a9ca5799ca",
+    "name": "Ateko",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "52282845"
+  },
+  "item": [
+    {
+      "name": "/products",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:8000/products",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8000",
+          "path": [
+            "products"
+          ],
+          "query": [
+            {
+              "key": "min_price",
+              "value": "20",
+              "disabled": true
+            },
+            {
+              "key": "max_price",
+              "value": "150",
+              "disabled": true
+            },
+            {
+              "key": "active_only",
+              "value": "true",
+              "disabled": true
+            }
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "/product/paged",
+      "request": {
+        "method": "GET",
+        "header": []
+      },
+      "response": []
+    },
+    {
+      "name": "/product/cursor",
+      "request": {
+        "method": "GET",
+        "header": []
+      },
+      "response": []
+    },
+    {
+      "name": "/products/cursor/created_at",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:8000/products/cursor/created_at?limit=5&cursor=2026-02-26T11:57:50",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8000",
+          "path": [
+            "products",
+            "cursor",
+            "created_at"
+          ],
+          "query": [
+            {
+              "key": "limit",
+              "value": "5"
+            },
+            {
+              "key": "cursor",
+              "value": "2026-02-27T11:57:50",
+              "disabled": true
+            },
+            {
+              "key": "cursor",
+              "value": "2026-02-26T11:57:50"
+            }
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "/orders",
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n  \"order_items\": [\r\n    {\r\n      \"product_id\": 1,\r\n      \"qty\": 1\r\n    },\r\n    {\r\n      \"product_id\": 5,\r\n      \"qty\": 3\r\n    }\r\n  ]\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "http://localhost:8000/orders/:customer_id",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8000",
+          "path": [
+            "orders",
+            ":customer_id"
+          ],
+          "variable": [
+            {
+              "key": "customer_id",
+              "value": "1"
+            }
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "/orders",
+      "request": {
+        "method": "GET",
+        "header": []
+      },
+      "response": []
+    },
+    {
+      "name": "/analytics/top-products/orm",
+      "request": {
+        "method": "GET",
+        "header": []
+      },
+      "response": []
+    },
+    {
+      "name": "/analytics/top-products/sql",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:8000/analytics/top-products/sql",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8000",
+          "path": [
+            "analytics",
+            "top-products",
+            "sql"
+          ]
+        }
+      },
+      "response": []
+    }
+  ]
+}
